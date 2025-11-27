@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <span class="icon">🏥</span>
+                <h1>Doctor Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span id="doctorName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-content">
+        <div class="welcome-card">
+            <h2 id="welcomeMessage"></h2>
+            <p id="doctorDetails"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Patients</h3>
+                <div class="number" id="totalPatients">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Equipment Assigned</h3>
+                <div class="number" id="totalEquipment">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Staff Members</h3>
+                <div class="number" id="totalStaff">0</div>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <div class="section-header">
+                <h3>My Patients</h3>
+                <button class="btn-add" onclick="openAddPatientModal()">
+                    <span>+</span> Add Patient
+                </button>
+            </div>
+            <div id="patientsLoading" class="loading">Loading patients...</div>
+            <div id="patientsTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient ID</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Gender</th>
+                            <th>Room Type</th>
+                            <th>Room Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>Equipment I Use</h3>
+            <div id="equipmentLoading" class="loading">Loading equipment...</div>
+            <div id="equipmentTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Equipment ID</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Purchase Date</th>
+                            <th>Condition</th>
+                        </tr>
+                    </thead>
+                    <tbody id="equipmentBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>My Staff</h3>
+            <div id="staffLoading" class="loading">Loading staff...</div>
+            <div id="staffTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Staff ID</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Contact</th>
+                        </tr>
+                    </thead>
+                    <tbody id="staffBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Patient Modal -->
+    <div id="addPatientModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Patient</h2>
+                <button class="close-modal" onclick="closeAddPatientModal()">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="submitAddPatient(event)">
+                <div class="form-group">
+                    <label for="patientName">Patient Name *</label>
+                    <input type="text" id="patientName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientAge">Age *</label>
+                        <input type="number" id="patientAge" min="1" max="120" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientGender">Gender *</label>
+                        <select id="patientGender" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="patientRoom">Room ID *</label>
+                    <input type="number" id="patientRoom" required>
+                </div>
+                <div class="form-group">
+                    <label for="patientPassword">Password *</label>
+                    <input type="password" id="patientPassword" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeAddPatientModal()">Cancel</button>
+                    <button type="submit" class="btn-submit">Add Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/doctor-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard">
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <span class="icon">🏥</span>
+                <h1>Patient Dashboard</h1>
+            </div>
+            <div class="user-info">
+                <span id="patientName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-content">
+        <div class="welcome-card">
+            <h2 id="welcomeMessage"></h2>
+            <p id="patientDetails"></p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Bills</h3>
+                <div class="number" id="totalBills">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Lab Tests</h3>
+                <div class="number" id="totalTests">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Treating Doctors</h3>
+                <div class="number" id="totalDoctors">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Room Number</h3>
+                <div class="number" id="roomNumber">-</div>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>My Room Details</h3>
+            <div id="roomLoading" class="loading">Loading room information...</div>
+            <div id="roomInfo" class="info-grid" style="display: none;">
+                <div class="info-card">
+                    <div class="info-label">Room ID</div>
+                    <div class="info-value" id="roomId">-</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Room Type</div>
+                    <div class="info-value" id="roomType">-</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Capacity</div>
+                    <div class="info-value" id="roomCapacity">-</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Status</div>
+                    <div class="info-value"><span id="roomStatus" class="badge">-</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>Billing Information</h3>
+            <div id="billingLoading" class="loading">Loading billing information...</div>
+            <div id="billingTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Bill ID</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="billingBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>Lab Test Results</h3>
+            <div id="testsLoading" class="loading">Loading test results...</div>
+            <div id="testsTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Test ID</th>
+                            <th>Test Name</th>
+                            <th>Result</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h3>My Doctors</h3>
+            <div id="doctorsLoading" class="loading">Loading doctors...</div>
+            <div id="doctorsTable" class="table-container" style="display: none;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Doctor ID</th>
+                            <th>Name</th>
+                            <th>Specialization</th>
+                            <th>Department</th>
+                            <th>Phone</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/patient-dashboard.js"></script>
+</body>
+</html>

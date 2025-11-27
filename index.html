@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management System - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="login-header">
+                <h1>🏥 Hospital Management System</h1>
+                <p>Please select your role and login</p>
+            </div>
+
+            <div class="role-selector">
+                <button class="role-btn active" data-role="doctor">Doctor</button>
+                <button class="role-btn" data-role="patient">Patient</button>
+                <button class="role-btn" data-role="reception">Reception</button>
+            </div>
+
+            <div class="login-form-container">
+                <!-- Doctor Login Form -->
+                <form id="doctorLoginForm" class="login-form active">
+                    <h2>Doctor Login</h2>
+                    <div class="form-group">
+                        <label for="doctorId">Doctor ID</label>
+                        <input type="text" id="doctorId" placeholder="Enter Doctor ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="doctorPassword">Password</label>
+                        <input type="password" id="doctorPassword" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login as Doctor</button>
+                    <p class="demo-credentials">Demo: ID: 101, Password: password123</p>
+                    <div class="signup-link">
+                        Don't have an account? <a href="#" onclick="alert('Signup functionality coming soon!'); return false;">Sign Up</a>
+                    </div>
+                </form>
+
+                <!-- Patient Login Form -->
+                <form id="patientLoginForm" class="login-form">
+                    <h2>Patient Login</h2>
+                    <div class="form-group">
+                        <label for="patientId">Patient ID</label>
+                        <input type="text" id="patientId" placeholder="Enter Patient ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPassword">Password</label>
+                        <input type="password" id="patientPassword" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login as Patient</button>
+                    <p class="demo-credentials">Demo: ID: 701, Password: password123</p>
+                    <div class="signup-link">
+                        Don't have an account? <a href="#" onclick="alert('Signup functionality coming soon!'); return false;">Sign Up</a>
+                    </div>
+                </form>
+
+                <!-- Reception Login Form -->
+                <form id="receptionLoginForm" class="login-form">
+                    <h2>Reception Login</h2>
+                    <div class="form-group">
+                        <label for="receptionId">Reception ID</label>
+                        <input type="text" id="receptionId" placeholder="Enter Reception ID" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="receptionPassword">Password</label>
+                        <input type="password" id="receptionPassword" placeholder="Enter Password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Login as Reception</button>
+                    <p class="demo-credentials">Demo: ID: 501, Password: reception123</p>
+                    <div class="signup-link">
+                        Don't have an account? <a href="#" onclick="alert('Signup functionality coming soon!'); return false;">Sign Up</a>
+                    </div>
+                </form>
+            </div>
+
+            <div id="errorMessage" class="error-message"></div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>
